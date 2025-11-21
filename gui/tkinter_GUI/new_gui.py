@@ -118,18 +118,21 @@ def atmos_rec_plot():
     
     ax6.plot(atmos_x, temp_y, 'b^-')
     ax6.set_title('Temperature plot')
+    ax6.set_ylim(10, 35)
     ax6.set_xlabel('time')
     ax6.set_ylabel('*C')
 
     ax7.plot(atmos_x, humidity_y, 'r^-')
     ax7.set_title('Humidity plot')
+    ax7.set_ylim(0, 100)
     ax7.set_xlabel('time')
     ax7.set_ylabel('%')
     
     ax8.plot(atmos_x, pressure_y, 'g^-')
     ax8.set_title('Pressure plot')
+    ax8.set_ylim(0.7, 1.15)
     ax8.set_xlabel('time')
-    ax8.set_ylabel('hPa')
+    ax8.set_ylabel('atm')
 
 def atmos_plot():
     '''
@@ -157,18 +160,22 @@ def sensor_rec_plot():
     
     ax1.plot(sensor_x, co2_y, 'b^-')
     ax1.set_title('CO2 plot')
+    ax1.set_ylim(400, 1200)
     ax1.set_xlabel('time')
     ax1.set_ylabel('ppm')
 
     ax2.plot(sensor_x, ch4_y, 'r^-')
-    ax2.set_title('CH4 plot')
+    ax2.set_title('CH4 plot')   
+    # set y limit
+    ax2.set_ylim(-2, 20)
     ax2.set_xlabel('time')
     ax2.set_ylabel('ppm')
 
     ax3.plot(sensor_x, co_y, 'g^-')
     ax3.set_title('CO plot')
+    ax3.set_ylim(300, 550)
     ax3.set_xlabel('time')
-    ax3.set_ylabel('ppm')
+    ax3.set_ylabel('ppb')
 
 def sensor_plot():
     '''

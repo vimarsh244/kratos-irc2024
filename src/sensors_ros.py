@@ -16,13 +16,13 @@ def ld_sensor_callback(data):
     humid = data.data[4]
     humid/=100
     air_pressure = data.data[5]
-    air_pressure = (air_pressure*0.0009869233)/10 # convert from hpa to atm
+    air_pressure = (air_pressure*0.0009869233) # convert from hpa to atm
 
     # Create sensor_msg message
     sensor_data = sensor_msg()
     sensor_data.co2 = float(co2_values)
     sensor_data.ch4 = float(ch4_values)
-    sensor_data.co = float(co_values)
+    sensor_data.co = float(co_values)/3
 
     # Create atmos_msg message
     atmos_data = atmos_msg()
@@ -42,7 +42,7 @@ if __name__ == '__main__':
     atmos_pub = rospy.Publisher('atmos_topic', atmos_msg, queue_size=30)
 
     # Subscribe to ld_sensor_data topic
-    rospy.Subscriber('ld_sensor_data', _Int16MultiArray, ld_sensor_callback)
+    rospy.Subscriber('ld_sensor_data', Int16MultiArray, ld_sensor_callback)
 
     # Spin ROS
     rospy.spin()
